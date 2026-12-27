@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { navigation } from '../data/navigation';
+import { profile } from '../data/profile';
+import { homeSection, path } from '../lib/paths';
+const home = Astro.url.pathname === path() || Astro.url.pathname === path('index.html');
+---
+<header class="site-header">
+  <div class="nav-shell wrap">
+    <a class="brand" href={path()} aria-label={`${profile.name}، خانه`}>
+      <span class="monogram" dir="ltr">MK<span>.</span></span>
+      <span class="brand-name">{profile.name}<small dir="ltr">{profile.latinName}</small></span>
+    </a>
+    <nav id="main-nav" class="main-nav" aria-label="ناوبری اصلی">
+      {navigation.map((item, i) => <a href={home ? `#${item.id}` : homeSection(item.id)} data-section={item.id} class:list={{ active: home && i === 0 }} aria-current={home && i === 0 ? 'location' : undefined}>{item.label}</a>)}
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button theme-toggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته"><span class="sun"><Icon name="sun" /></span><span class="moon"><Icon name="moon" /></span></button>
+      <button class="icon-button menu-toggle" type="button" aria-label="نمایش فهرست" aria-controls="main-nav" aria-expanded="false"><Icon name="menu" /></button>
+    </div>
+  </div>
+</header>

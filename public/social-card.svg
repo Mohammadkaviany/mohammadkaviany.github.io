@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#33534f"/></pattern></defs>
+  <rect width="1200" height="630" fill="#10191b"/><rect width="1200" height="630" fill="url(#grid)"/>
+  <g fill="none" stroke="#55d8bf" opacity=".7">
+    <path d="m640 320 210-130 230 130-230 130z"/><path d="m660 320 190-110 205 110-205 110z"/><path d="m680 320 170-90 180 90-180 90z"/><path d="m700 320 150-70 155 70-155 70z"/><path d="m720 320 130-50 130 50-130 50z"/>
+  </g>
+  <text x="85" y="270" font-family="Arial,sans-serif" font-size="66" font-weight="700" fill="#edf3ef">Mohammad</text>
+  <text x="85" y="350" font-family="Arial,sans-serif" font-size="66" font-weight="700" fill="#edf3ef">Kaviany</text>
+  <text x="88" y="410" font-family="Arial,sans-serif" font-size="22" fill="#55d8bf">AI / DATA / SOFTWARE</text>
+</svg>

@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import MainLayout from './MainLayout.astro';
+import Icon from '../components/Icon.astro';
+import { path } from '../lib/paths';
+import { profile } from '../data/profile';
+interface Props { article: CollectionEntry<'insights'>; headings: { depth: number; slug: string; text: string }[]; related: CollectionEntry<'insights'>[] }
+const { article, headings, related } = Astro.props;
+const a = article.data;
+const date = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'long', timeZone: 'UTC' }).format(a.date);
+---
+<MainLayout title={`${a.title} | ${profile.name}`} description={a.subtitle} type="article" date={a.draft ? undefined : a.date} noindex={a.draft}>
+  <div class="wrap detail-page">
+    <a class="back-link" href={path('insights/')}><Icon name="arrow" size={18}/> بازگشت به یادداشت‌ها</a>
+    <header class="detail-heading"><div class="section-index" dir="ltr"><span>NOTE</span><i></i>{a.category}</div>
+      {a.draft && <span class="type-tag">نمونه پیش‌نویس</span>}
+      <h1>{a.title}</h1><p>{a.subtitle}</p><div class="article-meta">{a.draft && <span>تاریخ نمونه:</span>}<time datetime={a.date.toISOString()}>{date}</time><span>·</span><span>{a.minutes} دقیقه مطالعه</span></div>
+    </header>
+    {a.cover ? <img class="case-image" src={a.cover.startsWith('/') ? path(a.cover) : a.cover} alt="" /> : <div class="article-cover" aria-hidden="true"><span>FIELD NOTES / MK</span><i></i></div>}
+    <div class="case-layout"><aside>{headings.length > 0 && <nav aria-label="فهرست یادداشت"><p>در این یادداشت</p>{headings.filter(h => h.depth === 2).map(h => <a class="toc-link" href={`#${h.slug}`}>{h.text}</a>)}</nav>}</aside><article class="prose"><slot /></article></div>
+    {related.length > 0 && <section class="related"><h2>یادداشت‌های مرتبط</h2><div class="insight-grid">{related.map(r => <a class="insight-card" href={path(`insights/${r.id}/`)}><span class="latin-label">{r.data.category}</span>{r.data.draft && <span class="draft-label">نمونه پیش‌نویس</span>}<h3>{r.data.title}</h3><p>{r.data.subtitle}</p></a>)}</div></section>}
+  </div>
+</MainLayout>

@@ -1,0 +1,14 @@
+---
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+const social = [{ label: 'GitHub', url: profile.github }, { label: 'LinkedIn', url: profile.linkedin }, { label: 'Telegram', url: profile.telegram }, ...profile.links].filter(x => x.url);
+---
+<section id="contact" class="contact-section section-pad">
+  <div class="wrap contact-layout">
+    <div><div class="section-index" dir="ltr"><span>07</span><i></i>CONTACT</div><h2>بیایید یک مسئله واقعی را به یک راهکار کاربردی تبدیل کنیم.</h2></div>
+    <div><p>برای گفت‌وگو درباره پیاده‌سازی هوش مصنوعی، داده و BI، توسعه نرم‌افزار، API یا مشاوره فنی در ارتباط باشیم.</p>
+      {profile.email ? <a class="button primary" href={`mailto:${profile.email}`}>ارسال ایمیل <Icon name="arrow"/></a> : <p class="contact-note">راه‌های ارتباطی پس از افزودن اطلاعات تماس نمایش داده می‌شوند.</p>}
+      {social.length > 0 && <div class="social-links">{social.map(s => <a href={s.url} dir="ltr">{s.label} ↗</a>)}</div>}
+    </div>
+  </div>
+</section>

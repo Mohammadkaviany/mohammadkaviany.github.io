@@ -1,0 +1,6 @@
+export const expertise = [
+  { title: 'هوش مصنوعی و یادگیری ماشین', en: 'Applied AI & ML', icon: 'ai', description: 'کاربرد مدل‌ها در دستیارهای هوشمند، پردازش تصویر و تحلیل پیش‌بینانه.', skills: ['یادگیری ماشین کاربردی', 'LLM و RAG', 'بینایی ماشین و OCR', 'تشخیص اشیا'], tech: ['Python', 'PyTorch', 'OpenCV', 'YOLO', 'FAISS', 'AI APIs'] },
+  { title: 'مهندسی نرم‌افزار و بک‌اند', en: 'Backend Engineering', icon: 'code', description: 'طراحی سرویس‌ها و نرم‌افزارهای متناسب با جریان کار واقعی کسب‌وکار.', skills: ['توسعه REST API', 'طراحی پایگاه داده', 'یکپارچه‌سازی سیستم‌ها', 'اتوماسیون'], tech: ['Python', 'Django', 'DRF', 'FastAPI', 'SQLAlchemy'] },
+  { title: 'مهندسی داده و هوش تجاری', en: 'Data & Business Intelligence', icon: 'data', description: 'تبدیل داده‌های پراکنده به مدل‌ها و گزارش‌هایی برای تصمیم‌گیری بهتر.', skills: ['توسعه ETL', 'مدل‌سازی داده', 'داشبورد تحلیلی', 'گزارش‌گیری خودکار'], tech: ['SQL Server', 'PostgreSQL', 'SSIS', 'Power BI', 'QlikView'] },
+  { title: 'زیرساخت و استقرار', en: 'Infrastructure', icon: 'layers', description: 'تجربه در استقرار و پایش برنامه‌ها، با تمرکز بر قابلیت نگهداری.', skills: ['استقرار برنامه', 'پایش سیستم', 'عیب‌یابی عملیاتی'], tech: ['Docker', 'Linux', 'Nginx', 'Gunicorn'] },
+];

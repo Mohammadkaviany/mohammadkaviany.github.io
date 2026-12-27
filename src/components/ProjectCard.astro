@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectVisual from './ProjectVisual.astro';
+import Icon from './Icon.astro';
+import { path } from '../lib/paths';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+---
+<a class="project-card" href={path(`projects/${project.id}/`)}>
+  {project.data.image ? <img class="card-image" src={project.data.image.startsWith('/') ? path(project.data.image) : project.data.image} alt={project.data.imageAlt || project.data.title} loading="lazy"/> : <ProjectVisual kind={project.data.visual}/>}
+  <div class="project-card-body">
+    <span class="latin-label" dir="ltr">{project.data.category}</span>
+    <div class="card-title"><h3>{project.data.title}</h3><span class="card-arrow"><Icon name="external" size={18}/></span></div>
+    <p>{project.data.summary}</p>
+  </div>
+</a>

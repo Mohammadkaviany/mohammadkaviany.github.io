@@ -1,0 +1,16 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { getCollection } from 'astro:content';
+import { profile } from '../../data/profile';
+const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+const categories = [...new Set(projects.map(p => p.data.category))];
+---
+<MainLayout title={`پروژه‌ها | ${profile.name}`} description="نمونه‌کارهای مهندسی نرم‌افزار، داده و هوش مصنوعی کاربردی.">
+  <div class="wrap listing-page">
+    <SectionHeading number="01" label="PROJECT INDEX" title="پروژه‌ها و راهکارها" description="مرور مسئله، رویکرد فنی و ارزش هر راهکار."/>
+    <div class="filter-bar" data-project-filter hidden><label for="category">دسته‌بندی</label><select id="category"><option value="">همه دسته‌ها</option>{categories.map(c => <option value={c}>{c}</option>)}</select><span data-filter-count aria-live="polite"></span></div>
+    <div class="project-grid">{projects.map(project => <div data-category={project.data.category}><ProjectCard project={project}/></div>)}</div>
+  </div>
+</MainLayout>

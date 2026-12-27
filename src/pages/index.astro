@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../layouts/MainLayout.astro';
+import Contour from '../components/Contour.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { expertise } from '../data/expertise';
+import { journey } from '../data/journey';
+import { profile } from '../data/profile';
+import { path } from '../lib/paths';
+const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+const insights = (await getCollection('insights')).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
+const process = [
+  ['درک','Understand','شناخت کسب‌وکار و مسئله واقعی'], ['تحلیل','Analyze','بررسی داده، نیاز و محدودیت‌ها'],
+  ['طراحی','Design','انتخاب معماری و فناوری مناسب'], ['ساخت','Build','توسعه، یکپارچه‌سازی و استقرار'], ['بهبود','Improve','ارزیابی و بهبود راهکار'],
+];
+---
+<MainLayout>
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span>مشاور فناوری و مهندس نرم‌افزار</div>
+        <h1>تکنولوژی زمانی<br/>ارزشمند است که<br/><em>مسئله‌ای واقعی را حل کند.</em></h1>
+        <p>من {profile.name} هستم؛ در نقطه اتصال هوش مصنوعی، داده و مهندسی نرم‌افزار فعالیت می‌کنم. تمرکزم طراحی و توسعه راهکارهایی است که پیچیدگی‌های کسب‌وکار را به سیستم‌های هوشمند، کاربردی و قابل اتکا تبدیل می‌کنند.</p>
+        <div class="hero-buttons">
+          <a class="button primary" href="#projects">مشاهده پروژه‌ها <Icon name="arrow" size={19}/></a>
+          <a class="button secondary" href="#about">درباره من</a>
+        </div>
+      </div>
+      <div class="hero-art" dir="ltr">
+        <div class="art-top"><span><i></i> SYSTEM TOPOLOGY</span><span>FIG. 01</span></div>
+        <Contour />
+        <div class="art-bottom"><span>INPUT <b>→</b> PROCESS <b>→</b> VALUE</span><span class="art-cross">✳</span></div>
+      </div>
+    </div>
+    <div class="hero-meta"><div class="wrap meta-inner">
+      <span class="meta-label">حوزه‌های فعالیت <span> / </span></span>
+      <div class="meta-tags" dir="ltr"><span>Applied AI</span><span>Python Engineering</span><span>Data & BI</span><span>Software Solutions</span></div>
+    </div></div>
+  </section>
+  <section id="introduction" class="section-pad intro-section">
+    <div class="wrap">
+      <SectionHeading number="01" label="INTRODUCTION" title="من چه کاری انجام می‌دهم؟" description="از مسئله کسب‌وکار شروع می‌کنم؛ داده و مهندسی را کنار هم می‌گذارم تا راهکاری قابل استفاده و ارزش‌آفرین بسازم."/>
+      <div class="process-line" aria-label="مسیر ایجاد ارزش">
+        {['مسئله کسب‌وکار','داده','مهندسی','راهکار هوشمند','ارزش کسب‌وکار'].map((s,i) => <div><span class="step-num" dir="ltr">0{i+1}</span><strong>{s}</strong></div>)}
+      </div>
+      <section id="about" class="about-note"><div><span class="latin-label" dir="ltr">ABOUT MOHAMMAD</span><h2>درباره من</h2></div><p>پیشینه من در فیزیک، نگاه تحلیلی و مدل‌سازی را به مسیر حرفه‌ای‌ام آورد. از داده و هوش تجاری به توسعه بک‌اند رسیدم و در مقطع کارشناسی ارشد هوش مصنوعی و محاسبات نرم، این مسیر را با یادگیری ماشین و سیستم‌های هوشمند ادامه دادم.</p></section>
+      <section id="philosophy" class="philosophy"><span class="latin-label" dir="ltr">POINT OF VIEW</span><h2>نگاه من به تکنولوژی</h2><p>فناوری ابزاری برای حل مسئله است. داده زمانی ارزش دارد که تصمیم بهتری بسازد و هوش مصنوعی زمانی معنا پیدا می‌کند که ارزش قابل سنجشی ایجاد کند. نرم‌افزار خوب از شناخت جریان کار و نیاز کاربران شکل می‌گیرد؛ مهندسی خوب میان سادگی، نگهداری، عملکرد و رشد تعادل برقرار می‌کند. محصول موفق به شناخت هم‌زمان فناوری و کسب‌وکار نیاز دارد.</p></section>
+    </div>
+  </section>
+  <section id="expertise" class="section-pad tinted">
+    <div class="wrap">
+      <SectionHeading number="02" label="CAPABILITIES" title="حوزه‌های تخصصی" description="بنیان اصلی من مهندسی پایتون، بک‌اند و داده است؛ در کنار آن، کاربردهای هوش مصنوعی را از مسیر پیاده‌سازی توسعه می‌دهم."/>
+      <div class="expertise-grid">{expertise.map((item,i) => <article class="expertise-card">
+        <div class="expertise-top"><span class="square-icon"><Icon name={item.icon} size={24}/></span><span class="latin-label" dir="ltr">0{i+1} / 04</span></div>
+        <span class="latin-label" dir="ltr">{item.en}</span><h3>{item.title}</h3><p>{item.description}</p>
+        <ul>{item.skills.map(s => <li>{s}</li>)}</ul>
+        <div class="tech-tags" dir="ltr">{item.tech.map(t => <span>{t}</span>)}</div>
+      </article>)}</div>
+    </div>
+  </section>
+  <section id="projects" class="section-pad">
+    <div class="wrap">
+      <div class="heading-row"><SectionHeading number="03" label="SELECTED WORK" title="پروژه‌ها و راهکارها" description="نمونه‌هایی از پیوند مهندسی نرم‌افزار، داده و نیازهای واقعی کسب‌وکار."/><a class="text-link" href={path('projects/')}>همه پروژه‌ها <Icon name="arrow"/></a></div>
+      <div class="project-grid">{projects.slice(0, 3).map(project => <ProjectCard project={project}/>)}</div>
+      <div class="project-grid extra-projects">{projects.slice(3).map(project => <ProjectCard project={project}/>)}</div>
+    </div>
+  </section>
+  <section id="process" class="section-pad tinted"><div class="wrap">
+    <SectionHeading number="04" label="WORKING PROCESS" title="چطور یک مسئله را به راهکار تبدیل می‌کنم؟"/>
+    <div class="process-line">{process.map(([fa,en,desc],i) => <div><span class="step-num" dir="ltr">0{i+1} / {en}</span><strong>{fa}</strong><p>{desc}</p></div>)}</div>
+  </div></section>
+  <section id="journey" class="section-pad"><div class="wrap">
+    <SectionHeading number="05" label="PROFESSIONAL JOURNEY" title="مسیر من در دنیای تکنولوژی" description="از کارشناسی فیزیک تا کارشناسی ارشد هوش مصنوعی و محاسبات نرم؛ مسیری از تحلیل علمی به ساخت سیستم‌های کاربردی."/>
+    <div class="timeline">{journey.map((j,i) => <article><span class="timeline-dot"></span><span class="latin-label" dir="ltr">0{i+1} / {j.en}</span><h3>{j.title}</h3><p>{j.text}</p></article>)}</div>
+  </div></section>
+  <section id="insights" class="section-pad tinted"><div class="wrap">
+    <div class="heading-row"><SectionHeading number="06" label="FIELD NOTES" title="یادداشت‌ها و دیدگاه‌ها" description="پیش‌نویس‌هایی درباره مهندسی کاربردی و رابطه فناوری با کسب‌وکار."/><a class="text-link" href={path('insights/')}>همه یادداشت‌ها <Icon name="arrow"/></a></div>
+    <div class="insight-grid">{insights.slice(0,3).map(a => <a class="insight-card" href={path(`insights/${a.id}/`)}><span class="latin-label">{a.data.category}</span>{a.data.draft && <span class="draft-label">نمونه پیش‌نویس</span>}<h3>{a.data.title}</h3><p>{a.data.subtitle}</p><span class="text-link">خواندن یادداشت <Icon name="arrow" size={17}/></span></a>)}</div>
+  </div></section>
+  <ContactSection />
+</MainLayout>

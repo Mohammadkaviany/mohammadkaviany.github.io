@@ -1,0 +1,15 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { getCollection } from 'astro:content';
+import { path } from '../../lib/paths';
+import { profile } from '../../data/profile';
+const articles = (await getCollection('insights')).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<MainLayout title={`یادداشت‌ها | ${profile.name}`} description="یادداشت‌هایی درباره مهندسی نرم‌افزار، داده و هوش مصنوعی کاربردی.">
+  <div class="wrap listing-page">
+    <SectionHeading number="02" label="FIELD NOTES" title="یادداشت‌ها و دیدگاه‌ها" description="مجموعه‌ای از یادداشت‌های مهندسی و تفکر محصول؛ پیش‌نویس‌ها با برچسب مشخص شده‌اند."/>
+    <div class="filter-bar" data-article-search hidden><label for="search">جست‌وجوی یادداشت</label><input id="search" type="search" placeholder="عنوان یا موضوع…"/><span data-search-count aria-live="polite"></span></div>
+    <div class="insight-grid">{articles.map(a => <a class="insight-card" data-article={`${a.data.title} ${a.data.subtitle} ${a.data.category}`} href={path(`insights/${a.id}/`)}><span class="latin-label">{a.data.category}</span>{a.data.draft && <span class="draft-label">نمونه پیش‌نویس</span>}<h3>{a.data.title}</h3><p>{a.data.subtitle}</p><span>{a.data.minutes} دقیقه مطالعه</span></a>)}</div>
+  </div>
+</MainLayout>

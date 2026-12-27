@@ -1,0 +1,11 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+export async function getStaticPaths() {
+  const all = await getCollection('insights');
+  return all.map(article => ({ params: { slug: article.id }, props: { article, related: all.filter(a => a.id !== article.id).slice(0,3) } }));
+}
+const { article, related } = Astro.props;
+const { Content, headings } = await render(article);
+---
+<ArticleLayout article={article} headings={headings} related={related}><Content /></ArticleLayout>

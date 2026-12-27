@@ -1,0 +1,48 @@
+---
+interface Props { kind: string; large?: boolean }
+const { kind, large = false } = Astro.props;
+---
+<div class:list={['project-visual', `visual-${kind}`, { large }]} role="img" aria-label="نمای شماتیک راهکار">
+  <div class="visual-grid" aria-hidden="true"></div>
+  <svg class="case-diagram" viewBox="0 0 360 150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {kind === 'layers' && <g>
+      {[0, 15, 30].map((n,i) => <g transform={`translate(0 ${n})`} opacity={.45 + i * .2}>
+        <path d="m105 62 75-36 75 36-75 36z" fill="#183432"/>
+        <path d="m120 62 60-29 60 29-60 29zM135 62l45-22 45 22-45 22zM150 62l30-15 30 15-30 15z"/>
+      </g>)}
+      <path d="M75 62h23m164 0h23" stroke-dasharray="3 4"/>
+    </g>}
+    {kind === 'analytics' && <g>
+      <path d="M93 112V30m0 82h175" opacity=".55"/>
+      {[28,47,38,64,76,58,87].map((h,i) => <rect x={106+i*22} y={112-h} width="12" height={h} fill="#2b5b54" />)}
+      <path d="m112 71 22-14 22 9 22-22 22-8 22 9 24-23" stroke-width="2"/>
+      {[ [112,71],[134,57],[156,66],[178,44],[200,36],[222,45],[246,22] ].map(([x,y]) => <circle cx={x} cy={y} r="2.5" fill="currentColor"/>)}
+    </g>}
+    {kind === 'document' && <g>
+      <path d="M119 30h87v91h-87z" opacity=".45"/><path d="M130 21h69l16 16v77h-85z" fill="#20332e"/>
+      <path d="M199 21v17h16M143 50h57m-57 12h45m-45 12h57m-57 12h36m-36 12h48" opacity=".7"/>
+      <path d="M111 73h123" stroke-width="2"/><path d="M239 67v12m-6-6h12"/>
+    </g>}
+    {kind === 'web' && <g>
+      <rect x="85" y="24" width="190" height="99" rx="5" fill="#203139"/>
+      <path d="M85 43h190M98 34h2m6 0h2m6 0h2M100 58h61v49h-61zM174 59h84m-84 12h66m-66 12h76m-76 17h42"/>
+      <path d="m105 100 17-22 12 13 10-17 12 26" opacity=".65"/>
+    </g>}
+    {kind === 'flow' && <g>
+      <path d="M95 75h170" stroke-dasharray="4 4"/>
+      {[105,180,255].map((x,i) => <g><rect x={x-23} y="52" width="46" height="46" rx="5" fill="#20343a"/>{i===0 ? <path d={`M${x-10} 65h20m-20 10h20m-20 10h20`}/> : i===1 ? <path d="m180 61 14 14-14 14-14-14z"/> : <path d={`M${x-10} 86V65m0 21h20m-15-5 5-6 5 3 6-10`}/>}</g>)}
+    </g>}
+    {kind === 'monitor' && <g>
+      <rect x="83" y="27" width="194" height="92" rx="5" fill="#203139"/>
+      <path d="M96 48h168M97 39h3m6 0h3m6 0h3M97 104h164" opacity=".5"/>
+      <path d="M97 81h23l8-15 10 29 13-38 12 30 9-12 8 6h24l10-17 9 21 9-8h31" stroke-width="2"/>
+    </g>}
+    {kind === 'vision' && <g>
+      <path d="M101 42v-15h20m118 0h20v15m0 66v15h-20m-118 0h-20v-15"/>
+      <path d="m110 104 39-48 24 31 25-43 50 60z" fill="#284039"/>
+      <rect x="135" y="48" width="42" height="52" stroke-dasharray="4 3"/><rect x="183" y="36" width="43" height="63" stroke-dasharray="4 3"/>
+      <circle cx="238" cy="48" r="6"/>
+    </g>}
+  </svg>
+  <span class="visual-caption" dir="ltr">SCHEMATIC / {kind.toUpperCase()}</span>
+</div>

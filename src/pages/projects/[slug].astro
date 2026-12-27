@@ -1,0 +1,11 @@
+---
+import { getCollection, render } from 'astro:content';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+  return all.map(project => ({ params: { slug: project.id }, props: { project, related: all.filter(p => p.id !== project.id).slice(0, 3) } }));
+}
+const { project, related } = Astro.props;
+const { Content } = await render(project);
+---
+<ProjectLayout project={project} related={related}><Content /></ProjectLayout>
